@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BENCH_SCRIPT = os.path.join(ROOT, "benchmarks", "run_scanner_bench.py")
@@ -75,8 +76,12 @@ class TestManifestValidation(unittest.TestCase):
             "git@github.com:x/y.git",
             "ssh://git@github.com/x/y.git",
             "https://user:pw@github.com/x/y.git",
+            "https://user@github.com/x/y.git",
             "https://",
             "https:///path-only",
+            "https://:443/path",
+            "https://evil.com\\foo",
+            "https://github.com/x/y\x7f.git",
             " https://github.com/x/y.git",
             "https://github.com/x/y .git",
             "",
@@ -98,6 +103,51 @@ class TestManifestValidation(unittest.TestCase):
         self.assertIsNone(dest)
         self.assertIn("invalid manifest entry", err)
         self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.clones_dir), "escape")))
+
+
+class TestGitHelper(unittest.TestCase):
+    def test_success_returns_stdout(self):
+        completed = subprocess.CompletedProcess(args=["git"], returncode=0, stdout="abc1234\n", stderr="")
+        with mock.patch.object(bench.subprocess, "run", return_value=completed):
+            out, err = bench._git(["git", "-C", "/tmp/clones/demo", "rev-parse", "HEAD"])
+        self.assertEqual(out, "abc1234\n")
+        self.assertIsNone(err)
+
+    def test_timeout_reports_a_short_label(self):
+        expired = subprocess.TimeoutExpired(cmd="git fetch", timeout=5)
+        with mock.patch.object(bench.subprocess, "run", side_effect=expired):
+            out, err = bench._git(
+                ["git", "-C", "/tmp/clones/demo", "fetch", "--depth", "1", "origin", VALID_SHA], 5
+            )
+        self.assertIsNone(out)
+        self.assertIn("git fetch timed out after 5s", err)
+        self.assertNotIn("/tmp/clones", err)
+
+    def test_missing_git_is_reported_not_raised(self):
+        with mock.patch.object(bench.subprocess, "run", side_effect=FileNotFoundError("no git binary")):
+            out, err = bench._git(["git", "init", "/tmp/clones/demo"])
+        self.assertIsNone(out)
+        self.assertIn("git init could not start", err)
+        self.assertNotIn("/tmp/clones", err)
+
+    def test_non_zero_exit_keeps_the_last_stderr_line(self):
+        completed = subprocess.CompletedProcess(
+            args=["git"],
+            returncode=128,
+            stdout="",
+            stderr="warning: something earlier\nfatal: not a git repository\n",
+        )
+        with mock.patch.object(bench.subprocess, "run", return_value=completed):
+            out, err = bench._git(["git", "-C", "/tmp/clones/demo", "checkout", "--force", VALID_SHA])
+        self.assertIsNone(out)
+        self.assertIn("git checkout exit 128", err)
+        self.assertIn("fatal: not a git repository", err)
+        self.assertNotIn("/tmp/clones", err)
+
+    def test_label_strips_the_work_tree_path(self):
+        self.assertEqual(bench._git_label(["git", "-C", "/tmp/x", "fetch", "origin"]), "git fetch")
+        self.assertEqual(bench._git_label(["git", "init", "/tmp/x"]), "git init")
+        self.assertEqual(bench._git_label(["git", "-C", "/tmp/x", "remote", "add"]), "git remote")
 
 
 class TestSevCounts(unittest.TestCase):
@@ -178,18 +228,22 @@ class TestCLIRejectsInvalidManifest(unittest.TestCase):
                 {"name": "../escape", "url": "https://github.com/x/y.git", "commit": VALID_SHA},
                 {"name": "bad-url", "url": "file:///etc/passwd", "commit": VALID_SHA},
                 {"name": "bad-commit", "url": "https://github.com/x/y.git", "commit": "--upload-pack=evil"},
+                {"name": "missing-commit", "url": "https://github.com/x/y.git"},
                 "not-an-object",
             ]
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
-        self.assertEqual(proc.stdout.count("invalid manifest entry"), 4)
+        self.assertEqual(proc.stdout.count("invalid manifest entry"), 5)
         with open(out, encoding="utf-8") as fh:
             report = json.load(fh)
         self.assertEqual(report["repos_ok"], 0)
-        self.assertEqual(report["repos_total"], 4)
+        self.assertEqual(report["repos_total"], 5)
         self.assertTrue(all("error" in r for r in report["repos"]))
         self.assertEqual(report["repos"][0]["name"], "../escape")
+        missing = next(r for r in report["repos"] if r["name"] == "missing-commit")
+        self.assertEqual(missing["commit"], "")
+        self.assertNotIn("None", missing["commit"])
 
     def test_manifest_must_be_a_list(self):
         proc, _ = self._run({"name": "age"})
