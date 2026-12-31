@@ -556,11 +556,9 @@ a.card:hover h3,
 .doc-content summary {
   cursor: pointer;
   list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.85rem 1.1rem;
+  display: block;
+  position: relative;
+  padding: 0.85rem 2.6rem 0.85rem 1.1rem;
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--text-bright);
@@ -578,7 +576,10 @@ a.card:hover h3,
   font-size: 1rem;
   font-weight: 600;
   color: var(--cyan);
-  flex-shrink: 0;
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .doc-content details[open] > summary::after {
@@ -816,7 +817,7 @@ a.card:hover h3,
 
 @media (max-width: 640px) {
   :root {
-    --header-h: 92px;
+    --header-h: 116px;
   }
 
   .container {
