@@ -53,7 +53,7 @@ See [`benchmarks/README.md`](https://github.com/sujalmallick/pqc-migration-skill
 
 Expand any section below for the full numbers. Quick legend: **GT** = ground truth, **FA** = false alarms, **E1 / E2** = two blind evaluators, **Act** = actionability score (`0–4`), **In/Out Tok** = input/output tokens.
 
-<details>
+<details markdown="1">
 <summary><strong>2026-12-30 Unseen deterministic scanner eval (8 repos, 2,362 files, skill_version 1.0.1)</strong></summary>
 
 Scanner-only evaluation (no LLM runs) across 8 unseen open-source repos not in `pinned_repos.json`, recorded on `2026-12-30` with `skill_version="1.0.1"`:
@@ -71,7 +71,7 @@ Scanner-only evaluation (no LLM runs) across 8 unseen open-source repos not in `
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>2026-12-31 Pairing &amp; IPsec deterministic eval (5 repos, #404)</strong></summary>
 
 Deterministic benchmark of `pairing-ecc`, `deprecated-dh`, DSA rules, and offline X.509/PEM/DER certificate inspection ([`pairing_ipsec_eval.json`](https://github.com/sujalmallick/pqc-migration-skill/blob/main/benchmarks/pairing_ipsec_eval.json), `2026-12-31`, `0` SARIF orphans across all 5 repos):
@@ -86,7 +86,7 @@ Deterministic benchmark of `pairing-ecc`, `deprecated-dh`, DSA rules, and offlin
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Historical Step D: Multi-surface recall (pomerium, traefik-helm — tuning repos)</strong></summary>
 
 Prior skill version, **tuning repos** (`pomerium` @ `f0dd3f22`, `traefik-helm` @ `49257540`), `n=3` per repo (`6` runs/condition, `18` blind reports), 2 evaluators (`E1`/`E2`), alternating run order, single model `gemini-4-hydrogen-medium`, `0` `"not run"`. Token counts were **not recorded** for Step D.
@@ -103,7 +103,7 @@ Prior skill version, **tuning repos** (`pomerium` @ `f0dd3f22`, `traefik-helm` @
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Historical 25-line cap ablation &amp; authelia / kubernetes-ingress check</strong></summary>
 
 2 tuning repos, `n=2`/repo, blind, single model, `22` in-scope / `32` All-GT (`1` item = `4.5` pts):
@@ -121,7 +121,7 @@ Prior skill version, **tuning repos** (`pomerium` @ `f0dd3f22`, `traefik-helm` @
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Historical actionability &amp; token cost (B_7c, 3 repos, n=2)</strong></summary>
 
 Repos: `node-express-boilerplate`, `django-oauth-toolkit`, `FiloSottile/age` (prior versions; single model `gemini-4-hydrogen-medium` per `benchmarks/README.md`):
@@ -141,7 +141,7 @@ Repos: `node-express-boilerplate`, `django-oauth-toolkit`, `FiloSottile/age` (pr
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Historical scanner-only precision &amp; DrCintas/quantum-safe comparison</strong></summary>
 
 The historical LLM tables above do **not** record precision. Only scanner-only checks do:

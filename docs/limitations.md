@@ -52,7 +52,7 @@ Applies to **`v1.1.0`** (`origin/develop`, `de6989c`, `SKILL_VERSION = "1.1.0"`)
 
 ## Reference (expand for exact specs)
 
-<details>
+<details markdown="1">
 <summary>Exact CLI flags, limits, and exit codes</summary>
 
 ### Package CLI (`pqc_migration_cli/cli.py`)
@@ -92,7 +92,7 @@ Applies to **`v1.1.0`** (`origin/develop`, `de6989c`, `SKILL_VERSION = "1.1.0"`)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>All 21 RULES + tls-groups-pq (22 total rules)</summary>
 
 | Rule ID | Category | Severity | Scope / Notes |

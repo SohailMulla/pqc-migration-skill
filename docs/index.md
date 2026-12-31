@@ -113,7 +113,7 @@ python pqc-migration/scripts/install_commands.py --agent claude --dest . --dry-r
 python pqc-migration/scripts/install_commands.py --agent all --dest /path/to/project --dry-run
 ```
 
-Command-only installs still need the `pqc-migration/` skill folder (`SKILL.md`, `scripts/`, `references/`) in your project or global skills directory. See the [Agent Verification Matrix](limitations.md#agent-verification-matrix) for which agents were live-tested vs docs-verified only.
+Command-only installs still need the `pqc-migration/` skill folder (`SKILL.md`, `scripts/`, `references/`) in your project or global skills directory. See the [Agent Verification Status](limitations.md#agent-verification-status) for which agents were live-tested vs docs-verified only.
 
 </details>
 
