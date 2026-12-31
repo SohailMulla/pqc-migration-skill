@@ -461,7 +461,7 @@ jobs:
                           number,
                           f"{marker}\n"
                           f"Hi @{requester}! Thanks for volunteering — this issue is reserved for **Winter of Code Social (WOCS) 2026**.\n\n"
-                          f"- **In WOCS?** Register at {REGISTER_URL} and reply below. A maintainer will verify and run `/approve @{requester}` to assign it (one-time check).\n"
+                          f"- **In WOCS?** Register at {REGISTER_URL} and reply below with a **screenshot of your registration confirmation** (please blur your email or any personal info). A maintainer will verify and run `/approve @{requester}` to assign it (one-time check).\n"
                           f"- **Not in WOCS?** You're very welcome here! Pick an open unassigned [non-`wocs` issue]({NON_WOCS_URL}) instead "
                           "(some issues are marked `needs-maintainer-benchmark` — maintainers run benchmarks on review).",
                       )

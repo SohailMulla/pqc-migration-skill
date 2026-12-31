@@ -263,7 +263,7 @@ jobs:
                       MARKER,
                       "### 👋 WOCS Check — Quick Confirmation Needed",
                       f"\nThanks for opening this PR, @{author}! It touches a **WOCS 2026** issue ({refs}), and your account isn't verified for WOCS yet.",
-                      f"\n- **In WOCS?** Register at {REGISTER_URL} and reply below. A maintainer will run `/approve @{author}` to verify you and sync labels for leaderboard credit.",
+                      f"\n- **In WOCS?** Register at {REGISTER_URL} and reply below with a **screenshot of your registration confirmation** (please blur your email or any personal info). A maintainer will verify and run `/approve @{author}` to sync labels for leaderboard credit.",
                       f"- **Not in WOCS?** No problem — you're still welcome! A maintainer can review this as a regular PR (no WOCS points). Next time, browse open unassigned [non-`wocs` issues]({NON_WOCS_URL}) (some issues are marked `needs-maintainer-benchmark`).",
                       f"\n_Maintainer: auto-copying `wocs`/level labels is held until verified — reply `/approve @{author}` if eligible, or add `non-wocs` to review as a regular PR._{extra}",
                   ]
