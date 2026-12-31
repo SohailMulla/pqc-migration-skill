@@ -101,6 +101,7 @@ class TestIssueLimitHybridWocs(unittest.TestCase):
         self.assertIn("/approve @newbie", comment_posts[0])
         self.assertIn("screenshot of your registration confirmation", comment_posts[0])
         self.assertIn("blur your email", comment_posts[0])
+        self.assertIn("One-time check only", comment_posts[0])
         self.assertIn("-label%3Awocs+no%3Aassignee", comment_posts[0])
 
     def test_spoofed_pending_marker_ignored_and_bot_marker_deduped(self):
@@ -298,6 +299,7 @@ class TestWocsPrGuard(unittest.TestCase):
         self.assertIn("-label%3Awocs+no%3Aassignee", body)
         self.assertIn("screenshot of your registration confirmation", body)
         self.assertIn("blur your email", body)
+        self.assertIn("labels are paused until verified", body)
         self.assertIn("/approve @wakashegepromax", body)
 
     def test_verified_pr_auto_copies_wocs_and_level_label(self):

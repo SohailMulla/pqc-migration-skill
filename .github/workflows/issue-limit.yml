@@ -430,7 +430,7 @@ jobs:
 
                   if cmd == "approve":
                       if not is_maintainer(requester):
-                          post_comment(number, f"@{requester} Only maintainers and mentors can run `/approve`.")
+                          post_comment(number, f"@{requester} Only maintainers and mentors can approve WOCS contributors. Please wait for a maintainer to check your screenshot.")
                           return "approve_denied"
                       save_verified_user(target)
                       if is_pr_thread:
@@ -460,10 +460,10 @@ jobs:
                       post_comment(
                           number,
                           f"{marker}\n"
-                          f"Hi @{requester}! Thanks for volunteering — this issue is reserved for **Winter of Code Social (WOCS) 2026**.\n\n"
-                          f"- **In WOCS?** Register at {REGISTER_URL} and reply below with a **screenshot of your registration confirmation** (please blur your email or any personal info). A maintainer will verify and run `/approve @{requester}` to assign it (one-time check).\n"
-                          f"- **Not in WOCS?** You're very welcome here! Pick an open unassigned [non-`wocs` issue]({NON_WOCS_URL}) instead "
-                          "(some issues are marked `needs-maintainer-benchmark` — maintainers run benchmarks on review).",
+                          f"Hi @{requester}! Thanks for your interest — this issue is for **Winter of Code Social (WOCS) 2026**.\n\n"
+                          f"- **In WOCS?** Register at {REGISTER_URL}, then reply here with a **screenshot of your registration confirmation** (please blur your email or personal info). Once checked, we will assign it to you. *(One-time check only.)*\n"
+                          f"- **Not in WOCS?** You can still contribute! Pick any open unassigned [non-`wocs` issue]({NON_WOCS_URL}) instead.\n\n"
+                          f"_Maintainer: reply `/approve @{requester}` after checking their screenshot._",
                       )
                       return "pending_verification"
                   return assign_if_allowed(live_issue, requester, is_wocs)
